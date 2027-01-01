@@ -127,6 +127,18 @@ Counting line items (`3a`, matching the bundled Tableau extract of `881` sellers
 - **Separate seller delay from carrier delay:** Before penalizing sellers, split `order_delivered_carrier_date - shipping_limit_date` (seller handoff) from `order_delivered_customer_date - order_delivered_carrier_date` (carrier transit).
 - **Tighten estimated delivery dates at peak:** Align promise windows around peak demand spikes like November (`7,544` orders) to protect review scores.
 
+## Visualizations
+
+> *Note:* The embedded thumbnails inside `e-commerce_delivery_performance_analysis.twbx` are cropped `384×384` previews, so the charts below are rendered directly from the four verified CSV extracts bundled inside the `.twbx` (no altered data). To add full Tableau Desktop UI screenshots, export `Dashboard 1` from Tableau Desktop and save it to `images/`.
+
+| Delivery Status vs. Review Score | Top 15 Sellers by Late Rate (TWBX Extract) |
+| :---: | :---: |
+| ![Delivery Status vs Review Score](images/01_delivery_vs_review_score.png) | ![Top 15 Sellers by Late Rate](images/04_seller_late_rate_leaderboard.png) |
+
+![Late Delivery Rate by Customer State](images/02_late_delivery_by_state.png)
+
+![Monthly Order Volume Trend](images/03_monthly_order_volume.png)
+
 ## Tableau Workbook Contents
 
 The packaged workbook `e-commerce_delivery_performance_analysis.twbx` embeds four summarized CSV extracts (`tableau_delivery_vs_review_score.csv`, `tableau_late_delivery_by_state.csv`, `tableau_seller_performance.csv`, `tableau_monthly_order_trend.csv`) and contains:
@@ -137,7 +149,7 @@ The packaged workbook `e-commerce_delivery_performance_analysis.twbx` embeds fou
 - Worksheet: `Seller Late-Delivery Leaderboard`
 - Dashboard: `Dashboard 1`
 
-Open it directly in Tableau Desktop or Tableau Public (free). No Tableau Public hosted URL or exported PNG screenshots are committed in this repository yet.
+Open it directly in Tableau Desktop or Tableau Public (free). No Tableau Public hosted URL or full-resolution Tableau UI screenshot is committed yet.
 
 ## Repository Structure
 
@@ -149,6 +161,11 @@ ecommerce-delivery-performance-analysis/
 ├── schema.sql                                 # 5-table SQLite schema with PK/FK constraints
 ├── queries.sql                                # Analytical SQL queries (1-6, incl. sensitivity checks)
 ├── e-commerce_delivery_performance_analysis.twbx  # Tableau packaged workbook with embedded extracts
+├── images/                                    # Analytical charts rendered from TWBX CSV extracts
+│   ├── 01_delivery_vs_review_score.png
+│   ├── 02_late_delivery_by_state.png
+│   ├── 03_monthly_order_volume.png
+│   └── 04_seller_late_rate_leaderboard.png
 ├── olist_customers_dataset.csv
 ├── olist_order_items_dataset.csv
 ├── olist_order_reviews_dataset.csv
